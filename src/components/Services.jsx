@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowRight, FileText, Users, Target, Search, Share2, Zap, Shuffle, Star, Check } from 'lucide-react';
+import { ArrowRight, FileText, Users, Target, Search, Share2, Zap, Shuffle, Star, Check, Briefcase } from 'lucide-react';
 import { servicesList } from '../data/consultancyData';
 
 const iconMap = {
@@ -13,7 +13,7 @@ const iconMap = {
   "personal-mentorship": Star
 };
 
-export default function Services({ onOpenModal }) {
+export default function Services({ onOpenModal, onOpenJobsModal }) {
   const [selectedService, setSelectedService] = useState(null);
 
   return (
@@ -26,7 +26,7 @@ export default function Services({ onOpenModal }) {
           gridTemplateColumns: '1fr',
           gap: '1.5rem',
           alignItems: 'flex-end',
-          marginBottom: '3rem'
+          marginBottom: '2rem'
         }} className="services-header-grid">
           
           <div>
@@ -63,10 +63,78 @@ export default function Services({ onOpenModal }) {
               lineHeight: 1.6,
               maxWidth: '520px'
             }}>
-              From identifying the right opportunities to preparing you for interviews, we provide end-to-end support to help you achieve your career goals.
+              From identifying the right weekly job vacancies to preparing you for interviews, we provide end-to-end support to land your target role.
             </p>
           </div>
 
+        </div>
+
+        {/* Weekly Jobs Featured Banner */}
+        <div style={{
+          backgroundColor: '#0B1B3D',
+          borderRadius: '20px',
+          padding: '1.6rem 2rem',
+          marginBottom: '2.5rem',
+          color: '#FFFFFF',
+          display: 'flex',
+          flexWrap: 'wrap',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: '1.2rem',
+          boxShadow: '0 15px 35px rgba(11, 27, 61, 0.15)'
+        }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '1.2rem' }}>
+            <div style={{
+              width: '52px',
+              height: '52px',
+              borderRadius: '16px',
+              backgroundColor: '#2563EB',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              color: '#FFFFFF',
+              flexShrink: 0
+            }}>
+              <Briefcase size={26} />
+            </div>
+
+            <div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.2rem' }}>
+                <span style={{ fontSize: '0.72rem', fontWeight: 800, backgroundColor: '#25D366', color: '#0B1B3D', padding: '0.15rem 0.5rem', borderRadius: '9999px', textTransform: 'uppercase' }}>
+                  WEEKLY UPDATED
+                </span>
+                <span style={{ fontSize: '0.8rem', color: '#94A3B8' }}>Active Openings</span>
+              </div>
+              <h3 style={{ fontSize: '1.3rem', fontWeight: 800, margin: 0, color: '#FFFFFF' }}>
+                Browse Current Available Job Vacancies
+              </h3>
+              <p style={{ fontSize: '0.88rem', color: '#CBD5E1', margin: 0, marginTop: '0.2rem' }}>
+                We continuously refresh active job vacancies every week across Tech, Data, HR, Marketing, & Finance.
+              </p>
+            </div>
+          </div>
+
+          <button
+            onClick={onOpenJobsModal}
+            style={{
+              backgroundColor: '#2563EB',
+              color: '#FFFFFF',
+              border: 'none',
+              padding: '0.75rem 1.6rem',
+              borderRadius: '12px',
+              fontWeight: 800,
+              fontSize: '0.92rem',
+              cursor: 'pointer',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.5rem',
+              boxShadow: '0 4px 14px rgba(37, 99, 235, 0.4)',
+              whiteSpace: 'nowrap'
+            }}
+          >
+            <span>View Available Jobs</span>
+            <ArrowRight size={18} />
+          </button>
         </div>
 
         {/* Services Cards Grid */}

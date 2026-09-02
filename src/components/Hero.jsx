@@ -2,7 +2,7 @@ import React from 'react';
 import { ArrowRight, Phone, Users, TrendingUp } from 'lucide-react';
 import { brandDetails } from '../data/consultancyData';
 
-export default function Hero({ onOpenModal }) {
+export default function Hero({ onOpenModal, onOpenJobsModal }) {
   return (
     <section 
       style={{ 
@@ -28,9 +28,13 @@ export default function Hero({ onOpenModal }) {
           <div>
             
             {/* Top Pill Badge */}
-            <div className="badge-pill" style={{ marginBottom: '1.2rem' }}>
+            <div 
+              className="badge-pill" 
+              style={{ marginBottom: '1.2rem', cursor: 'pointer' }}
+              onClick={onOpenJobsModal}
+            >
               <Users size={15} />
-              <span>Career Consultancy & Job Search Strategy</span>
+              <span>⚡ Active Weekly Vacancies List & Strategy</span>
             </div>
 
             {/* Main Title */}
@@ -65,20 +69,19 @@ export default function Hero({ onOpenModal }) {
             >
               <button 
                 className="btn btn-navy" 
-                onClick={() => onOpenModal("Hero: Get Career Guidance")}
-                style={{ padding: '0.9rem 2rem', fontSize: '0.95rem' }}
+                onClick={onOpenJobsModal}
+                style={{ padding: '0.9rem 1.8rem', fontSize: '0.95rem', backgroundColor: '#2563EB' }}
               >
-                <span>Get Career Guidance</span>
+                <span>Browse Weekly Jobs</span>
                 <ArrowRight size={18} />
               </button>
 
               <button 
-                className="btn btn-white-outline" 
-                onClick={() => onOpenModal("Hero: Talk to an Expert")}
-                style={{ padding: '0.9rem 2rem', fontSize: '0.95rem' }}
+                className="btn btn-navy" 
+                onClick={() => onOpenModal("Hero: Get Career Guidance")}
+                style={{ padding: '0.9rem 1.8rem', fontSize: '0.95rem' }}
               >
-                <Phone size={16} />
-                <span>Talk to an Expert</span>
+                <span>Get Career Guidance</span>
               </button>
             </div>
 

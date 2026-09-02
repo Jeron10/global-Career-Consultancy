@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Menu, X, Phone, MessageSquare } from 'lucide-react';
 import { brandDetails } from '../data/consultancyData';
 
-export default function Navbar({ onOpenModal }) {
+export default function Navbar({ onOpenModal, onOpenJobsModal }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -66,10 +66,40 @@ export default function Navbar({ onOpenModal }) {
         </a>
 
         {/* Center Nav Links */}
-        <nav style={{ display: 'none', gap: '2rem', alignItems: 'center' }} className="desktop-nav">
+        <nav style={{ display: 'none', gap: '1.6rem', alignItems: 'center' }} className="desktop-nav">
           <a href="#pain-points" className="nav-link">Challenges</a>
           <a href="#journey" className="nav-link">Our Process</a>
           <a href="#services" className="nav-link">Services</a>
+          
+          {/* Weekly Vacancies Link */}
+          <button 
+            onClick={onOpenJobsModal}
+            className="nav-link nav-jobs-btn"
+            style={{
+              background: 'none',
+              border: 'none',
+              cursor: 'pointer',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.4rem',
+              color: '#2563EB',
+              fontWeight: 700
+            }}
+          >
+            <span>Weekly Jobs</span>
+            <span style={{
+              backgroundColor: '#EFF6FF',
+              color: '#2563EB',
+              fontSize: '0.65rem',
+              fontWeight: 800,
+              padding: '0.1rem 0.45rem',
+              borderRadius: '9999px',
+              border: '1px solid #BFDBFE'
+            }}>
+              NEW
+            </span>
+          </button>
+
           <a href="#strategy" className="nav-link">Our Strategy</a>
           <a href="#who-we-help" className="nav-link">Who We Help</a>
           <a href="#results" className="nav-link">Results</a>
@@ -77,34 +107,11 @@ export default function Navbar({ onOpenModal }) {
 
         {/* Right Action Buttons */}
         <div style={{ display: 'none', alignItems: 'center', gap: '0.8rem' }} className="desktop-cta">
-          
-          {/* WhatsApp Action */}
-          <a 
-            href={brandDetails.whatsappLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '0.4rem',
-              padding: '0.6rem 1rem',
-              borderRadius: '9999px',
-              backgroundColor: '#25D366',
-              color: '#FFFFFF',
-              textDecoration: 'none',
-              fontWeight: 700,
-              fontSize: '0.85rem'
-            }}
-          >
-            <MessageSquare size={16} fill="#FFFFFF" color="#25D366" />
-            <span>WhatsApp</span>
-          </a>
-
           {/* Expert Call CTA */}
           <button 
             className="btn btn-navy" 
             onClick={() => onOpenModal("Navbar: Talk to an Expert")}
-            style={{ padding: '0.65rem 1.4rem', fontSize: '0.88rem' }}
+            style={{ padding: '0.65rem 1.4rem', fontSize: '0.88rem', whiteSpace: 'nowrap' }}
           >
             <Phone size={15} />
             <span>Talk to an Expert</span>
@@ -146,34 +153,33 @@ export default function Navbar({ onOpenModal }) {
           flexDirection: 'column',
           gap: '1rem'
         }}>
+          <button 
+            onClick={() => { setMobileMenuOpen(false); onOpenJobsModal(); }}
+            className="mobile-link"
+            style={{
+              textAlign: 'left',
+              background: '#EFF6FF',
+              border: '1px solid #BFDBFE',
+              borderRadius: '10px',
+              padding: '0.7rem 1rem',
+              color: '#2563EB',
+              fontWeight: 700,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              cursor: 'pointer'
+            }}
+          >
+            <span>🔥 Weekly Available Jobs & Openings</span>
+            <span style={{ fontSize: '0.7rem', backgroundColor: '#2563EB', color: '#FFF', padding: '0.1rem 0.4rem', borderRadius: '4px' }}>VIEW</span>
+          </button>
+
           <a href="#pain-points" onClick={() => setMobileMenuOpen(false)} className="mobile-link">Challenges</a>
           <a href="#journey" onClick={() => setMobileMenuOpen(false)} className="mobile-link">Our Process</a>
           <a href="#services" onClick={() => setMobileMenuOpen(false)} className="mobile-link">Services</a>
           <a href="#strategy" onClick={() => setMobileMenuOpen(false)} className="mobile-link">Our Strategy</a>
           <a href="#who-we-help" onClick={() => setMobileMenuOpen(false)} className="mobile-link">Who We Help</a>
           <a href="#results" onClick={() => setMobileMenuOpen(false)} className="mobile-link">Results</a>
-          
-          <a 
-            href={brandDetails.whatsappLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: '0.6rem',
-              padding: '0.8rem',
-              borderRadius: '9999px',
-              backgroundColor: '#25D366',
-              color: '#FFFFFF',
-              textDecoration: 'none',
-              fontWeight: 700,
-              fontSize: '0.95rem'
-            }}
-          >
-            <MessageSquare size={18} fill="#FFFFFF" color="#25D366" />
-            <span>WhatsApp Us (+91 78998 44598)</span>
-          </a>
 
           <button 
             className="btn btn-navy" 
@@ -190,8 +196,12 @@ export default function Navbar({ onOpenModal }) {
         .nav-link {
           color: #475569;
           text-decoration: none;
-          font-size: 0.9rem;
+          font-size: 0.88rem;
           font-weight: 600;
+          white-space: nowrap;
+          display: inline-flex;
+          align-items: center;
+          line-height: 1;
           transition: color 0.2s ease;
         }
         .nav-link:hover {
