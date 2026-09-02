@@ -63,13 +63,13 @@ export default function Services({ onOpenModal, onOpenJobsModal }) {
               lineHeight: 1.6,
               maxWidth: '520px'
             }}>
-              From identifying the right weekly job vacancies to preparing you for interviews, we provide end-to-end support to land your target role.
+              From identifying the right job vacancies to preparing you for interviews, we provide end-to-end support to land your target role.
             </p>
           </div>
 
         </div>
 
-        {/* Weekly Jobs Featured Banner */}
+        {/* Latest Vacancies Featured Banner */}
         <div style={{
           backgroundColor: '#0B1B3D',
           borderRadius: '20px',
@@ -101,15 +101,15 @@ export default function Services({ onOpenModal, onOpenJobsModal }) {
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.2rem' }}>
                 <span style={{ fontSize: '0.72rem', fontWeight: 800, backgroundColor: '#25D366', color: '#0B1B3D', padding: '0.15rem 0.5rem', borderRadius: '9999px', textTransform: 'uppercase' }}>
-                  WEEKLY UPDATED
+                  FRESH OPENINGS
                 </span>
                 <span style={{ fontSize: '0.8rem', color: '#94A3B8' }}>Active Openings</span>
               </div>
               <h3 style={{ fontSize: '1.3rem', fontWeight: 800, margin: 0, color: '#FFFFFF' }}>
-                Browse Current Available Job Vacancies
+                Browse Latest Job Vacancies
               </h3>
               <p style={{ fontSize: '0.88rem', color: '#CBD5E1', margin: 0, marginTop: '0.2rem' }}>
-                We continuously refresh active job vacancies every week across Tech, Data, HR, Marketing, & Finance.
+                We continuously update active job vacancies across Tech, Data, HR, Marketing, & Finance.
               </p>
             </div>
           </div>
@@ -132,7 +132,7 @@ export default function Services({ onOpenModal, onOpenJobsModal }) {
               whiteSpace: 'nowrap'
             }}
           >
-            <span>View Available Jobs</span>
+            <span>View Latest Vacancies</span>
             <ArrowRight size={18} />
           </button>
         </div>

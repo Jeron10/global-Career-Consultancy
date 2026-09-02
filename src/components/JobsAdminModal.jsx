@@ -176,10 +176,10 @@ export default function JobsAdminModal({
             <Layers size={22} color="#38BDF8" />
             <div>
               <h2 style={{ fontSize: '1.25rem', fontWeight: 800, margin: 0 }}>
-                Weekly Jobs Admin Portal
+                Vacancies Admin Portal
               </h2>
               <span style={{ fontSize: '0.8rem', color: '#94A3B8' }}>
-                Update, Erase, and Upload New Weekly Vacancies
+                Update, Erase, and Upload Latest Vacancies
               </span>
             </div>
           </div>

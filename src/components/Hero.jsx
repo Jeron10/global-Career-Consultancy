@@ -34,7 +34,7 @@ export default function Hero({ onOpenModal, onOpenJobsModal }) {
               onClick={onOpenJobsModal}
             >
               <Users size={15} />
-              <span>⚡ Active Weekly Vacancies List & Strategy</span>
+              <span>⚡ Latest Vacancies & Strategy</span>
             </div>
 
             {/* Main Title */}
@@ -72,7 +72,7 @@ export default function Hero({ onOpenModal, onOpenJobsModal }) {
                 onClick={onOpenJobsModal}
                 style={{ padding: '0.9rem 1.8rem', fontSize: '0.95rem', backgroundColor: '#2563EB' }}
               >
-                <span>Browse Weekly Jobs</span>
+                <span>Browse Latest Vacancies</span>
                 <ArrowRight size={18} />
               </button>
 

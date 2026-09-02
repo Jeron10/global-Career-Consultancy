@@ -94,6 +94,14 @@ export default function ConsultationModal({ isOpen, onClose, initialTopic = "" }
 
         {!submitted ? (
           <div>
+            <div style={{ marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.8rem' }}>
+              <img 
+                src="/assets/logo.png" 
+                alt="Global Career Consultancy Logo" 
+                style={{ height: '48px', width: 'auto', objectFit: 'contain' }} 
+              />
+            </div>
+
             <div className="badge-pill" style={{ marginBottom: '0.9rem' }}>
               <Sparkles size={14} />
               <span>1-on-1 Career Consultation</span>

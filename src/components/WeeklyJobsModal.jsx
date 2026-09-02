@@ -78,7 +78,7 @@ export default function WeeklyJobsModal({
         
         {/* Header */}
         <div style={{
-          padding: '1.6rem 2rem',
+          padding: '1.4rem 2rem',
           borderBottom: '1px solid #E2E8F0',
           backgroundColor: '#0B1B3D',
           color: '#FFFFFF',
@@ -107,30 +107,43 @@ export default function WeeklyJobsModal({
             <X size={20} />
           </button>
 
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.4rem' }}>
-            <span style={{
-              backgroundColor: '#2563EB',
-              color: '#FFFFFF',
-              fontSize: '0.72rem',
-              fontWeight: 800,
-              padding: '0.2rem 0.6rem',
-              borderRadius: '9999px',
-              letterSpacing: '0.08em',
-              textTransform: 'uppercase'
-            }}>
-              WEEKLY VACANCIES
-            </span>
-            <span style={{ fontSize: '0.82rem', color: '#94A3B8' }}>
-              • {weekInfo.weekLabel || "Current Week"}
-            </span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '0.8rem' }}>
+            <img 
+              src="/assets/logo.png" 
+              alt="Logo" 
+              style={{ 
+                height: '42px', 
+                backgroundColor: '#FFFFFF', 
+                padding: '4px 10px', 
+                borderRadius: '8px', 
+                objectFit: 'contain' 
+              }} 
+            />
+            <div>
+              <span style={{
+                backgroundColor: '#2563EB',
+                color: '#FFFFFF',
+                fontSize: '0.7rem',
+                fontWeight: 800,
+                padding: '0.15rem 0.55rem',
+                borderRadius: '9999px',
+                letterSpacing: '0.08em',
+                textTransform: 'uppercase'
+              }}>
+                LATEST VACANCIES
+              </span>
+              <span style={{ fontSize: '0.8rem', color: '#94A3B8', marginLeft: '0.5rem' }}>
+                • {weekInfo.weekLabel || "Current Openings"}
+              </span>
+            </div>
           </div>
 
           <h2 style={{ fontSize: 'clamp(1.4rem, 3vw, 1.8rem)', fontWeight: 800, margin: 0, color: '#FFFFFF' }}>
-            Available Job Openings & Open Vacancies
+            Latest Job Vacancies & Active Openings
           </h2>
           
           <p style={{ fontSize: '0.88rem', color: '#CBD5E1', marginTop: '0.4rem', marginBottom: 0 }}>
-            List updated weekly by Global Career Consultancy. Connect with our experts to apply directly or get interview coaching.
+            List updated regularly by Global Career Consultancy. Connect with our experts to apply directly or get interview coaching.
           </p>
         </div>
 

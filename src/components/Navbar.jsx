@@ -32,37 +32,17 @@ export default function Navbar({ onOpenModal, onOpenJobsModal }) {
       <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         
         {/* Brand Logo */}
-        <a href="#" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '0.7rem' }}>
+        <a href="#" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center' }}>
           <img 
             src="/assets/logo.png" 
             alt="Global Career Consultancy Logo" 
             style={{ 
-              height: '42px', 
+              height: '52px', 
               width: 'auto',
               display: 'block',
               objectFit: 'contain'
             }} 
           />
-          <div>
-            <div style={{ 
-              fontSize: '1.15rem', 
-              fontWeight: 800, 
-              color: '#0B1B3D', 
-              letterSpacing: '0.02em',
-              lineHeight: 1.1 
-            }}>
-              GLOBAL <span style={{ color: '#2563EB' }}>CAREER</span>
-            </div>
-            <div style={{ 
-              fontSize: '0.62rem', 
-              fontWeight: 700, 
-              color: '#64748B', 
-              letterSpacing: '0.14em',
-              textTransform: 'uppercase' 
-            }}>
-              CONSULTANCY
-            </div>
-          </div>
         </a>
 
         {/* Center Nav Links */}
@@ -71,7 +51,7 @@ export default function Navbar({ onOpenModal, onOpenJobsModal }) {
           <a href="#journey" className="nav-link">Our Process</a>
           <a href="#services" className="nav-link">Services</a>
           
-          {/* Weekly Vacancies Link */}
+          {/* Latest Vacancies Link */}
           <button 
             onClick={onOpenJobsModal}
             className="nav-link nav-jobs-btn"
@@ -86,7 +66,7 @@ export default function Navbar({ onOpenModal, onOpenJobsModal }) {
               fontWeight: 700
             }}
           >
-            <span>Weekly Jobs</span>
+            <span>Latest Vacancies</span>
             <span style={{
               backgroundColor: '#EFF6FF',
               color: '#2563EB',
@@ -170,7 +150,7 @@ export default function Navbar({ onOpenModal, onOpenJobsModal }) {
               cursor: 'pointer'
             }}
           >
-            <span>🔥 Weekly Available Jobs & Openings</span>
+            <span>🔥 Latest Vacancies & Openings</span>
             <span style={{ fontSize: '0.7rem', backgroundColor: '#2563EB', color: '#FFF', padding: '0.1rem 0.4rem', borderRadius: '4px' }}>VIEW</span>
           </button>
 
