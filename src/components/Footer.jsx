@@ -51,21 +51,28 @@ export default function Footer({ onOpenModal }) {
           
           {/* Brand Info */}
           <div>
-            <div style={{ marginBottom: '1.2rem' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', marginBottom: '1.2rem' }}>
               <img 
                 src="/assets/logo.png" 
                 alt="Global Career Consultancy Logo" 
                 style={{ 
-                  height: '64px', 
+                  height: '46px', 
                   width: 'auto', 
                   display: 'block', 
                   objectFit: 'contain',
                   backgroundColor: '#FFFFFF',
-                  padding: '8px 14px',
-                  borderRadius: '14px',
-                  boxShadow: '0 4px 14px rgba(0, 0, 0, 0.15)'
+                  padding: '4px 8px',
+                  borderRadius: '10px'
                 }} 
               />
+              <div>
+                <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#FFFFFF', letterSpacing: '0.02em', lineHeight: 1.1 }}>
+                  GLOBAL <span style={{ color: '#60A5FA' }}>CAREER</span>
+                </div>
+                <div style={{ fontSize: '0.62rem', fontWeight: 700, color: '#94A3B8', letterSpacing: '0.12em' }}>
+                  CONSULTANCY
+                </div>
+              </div>
             </div>
 
             <p style={{ fontSize: '0.9rem', color: '#CBD5E1', lineHeight: 1.6, marginBottom: '1.5rem' }}>

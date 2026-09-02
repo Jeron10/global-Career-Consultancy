@@ -32,17 +32,39 @@ export default function Navbar({ onOpenModal, onOpenJobsModal }) {
       <div className="container" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
         
         {/* Brand Logo */}
-        <a href="#" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center' }}>
+        <a href="#" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '0.7rem' }}>
           <img 
             src="/assets/logo.png" 
             alt="Global Career Consultancy Logo" 
             style={{ 
-              height: '52px', 
+              height: '44px', 
               width: 'auto',
               display: 'block',
               objectFit: 'contain'
             }} 
           />
+          <div>
+            <div style={{ 
+              fontSize: '1.15rem', 
+              fontWeight: 800, 
+              color: '#0B1B3D', 
+              letterSpacing: '0.02em',
+              lineHeight: 1.1,
+              whiteSpace: 'nowrap'
+            }}>
+              GLOBAL <span style={{ color: '#2563EB' }}>CAREER</span>
+            </div>
+            <div style={{ 
+              fontSize: '0.62rem', 
+              fontWeight: 700, 
+              color: '#64748B', 
+              letterSpacing: '0.14em',
+              textTransform: 'uppercase',
+              whiteSpace: 'nowrap'
+            }}>
+              CONSULTANCY
+            </div>
+          </div>
         </a>
 
         {/* Center Nav Links */}
