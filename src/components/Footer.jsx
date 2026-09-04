@@ -23,7 +23,7 @@ export default function Footer({ onOpenModal }) {
           </div>
 
           <h2 style={{ fontSize: 'clamp(1.8rem, 4vw, 3rem)', fontWeight: 800, color: '#0B1B3D', marginBottom: '0.8rem' }}>
-            Stop Guessing. <span style={{ color: '#2563EB' }}>Start Building Your Career.</span>
+            Stop Guessing. <span style={{ color: '#F39A1A' }}>Start Building Your Career.</span>
           </h2>
 
           <p style={{ fontSize: 'clamp(0.95rem, 2vw, 1.1rem)', color: '#475569', maxWidth: '640px', margin: '0 auto 1.8rem auto' }}>
@@ -54,7 +54,7 @@ export default function Footer({ onOpenModal }) {
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.8rem', marginBottom: '1.2rem' }}>
               <img 
                 src="/assets/logo.png" 
-                alt="Global Career Consultancy Logo" 
+                alt="Global Careers Consultancy Logo" 
                 style={{ 
                   height: '46px', 
                   width: 'auto', 
@@ -67,7 +67,7 @@ export default function Footer({ onOpenModal }) {
               />
               <div>
                 <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#FFFFFF', letterSpacing: '0.02em', lineHeight: 1.1 }}>
-                  GLOBAL <span style={{ color: '#60A5FA' }}>CAREER</span>
+                  GLOBAL <span style={{ color: '#F39A1A' }}>CAREERS</span>
                 </div>
                 <div style={{ fontSize: '0.62rem', fontWeight: 700, color: '#94A3B8', letterSpacing: '0.12em' }}>
                   CONSULTANCY
@@ -169,7 +169,7 @@ export default function Footer({ onOpenModal }) {
           color: '#94A3B8'
         }}>
           <div>
-            © {new Date().getFullYear()} Global Career Consultancy. All rights reserved.
+            © {new Date().getFullYear()} Global Careers Consultancy. All rights reserved.
           </div>
           <div>
             {brandDetails.address}

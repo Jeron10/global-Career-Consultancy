@@ -42,7 +42,7 @@ export default function Services({ onOpenModal, onOpenJobsModal }) {
               marginBottom: '0.8rem'
             }}>
               <span>WHAT WE DO</span>
-              <div style={{ width: '40px', height: '2px', backgroundColor: '#2563EB' }} />
+              <div style={{ width: '40px', height: '2px', backgroundColor: '#F39A1A' }} />
             </div>
 
             <h2 style={{
@@ -52,7 +52,7 @@ export default function Services({ onOpenModal, onOpenJobsModal }) {
               lineHeight: 1.15
             }}>
               Comprehensive Support <br />
-              For Your <span style={{ color: '#2563EB' }}>Career Success</span>
+              For Your <span style={{ color: '#F39A1A' }}>Career Success</span>
             </h2>
           </div>
 

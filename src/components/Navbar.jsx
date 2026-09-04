@@ -35,7 +35,7 @@ export default function Navbar({ onOpenModal, onOpenJobsModal }) {
         <a href="#" style={{ textDecoration: 'none', display: 'flex', alignItems: 'center', gap: '0.7rem' }}>
           <img 
             src="/assets/logo.png" 
-            alt="Global Career Consultancy Logo" 
+            alt="Global Careers Consultancy Logo" 
             style={{ 
               height: '44px', 
               width: 'auto',
@@ -52,7 +52,7 @@ export default function Navbar({ onOpenModal, onOpenJobsModal }) {
               lineHeight: 1.1,
               whiteSpace: 'nowrap'
             }}>
-              GLOBAL <span style={{ color: '#2563EB' }}>CAREER</span>
+              GLOBAL <span style={{ color: '#F39A1A' }}>CAREERS</span>
             </div>
             <div style={{ 
               fontSize: '0.62rem', 
@@ -84,19 +84,19 @@ export default function Navbar({ onOpenModal, onOpenJobsModal }) {
               display: 'inline-flex',
               alignItems: 'center',
               gap: '0.4rem',
-              color: '#2563EB',
+              color: '#D97706',
               fontWeight: 700
             }}
           >
             <span>Latest Vacancies</span>
             <span style={{
-              backgroundColor: '#EFF6FF',
-              color: '#2563EB',
+              backgroundColor: '#FFFBEB',
+              color: '#D97706',
               fontSize: '0.65rem',
               fontWeight: 800,
               padding: '0.1rem 0.45rem',
               borderRadius: '9999px',
-              border: '1px solid #BFDBFE'
+              border: '1px solid #FDE68A'
             }}>
               NEW
             </span>
@@ -160,11 +160,11 @@ export default function Navbar({ onOpenModal, onOpenJobsModal }) {
             className="mobile-link"
             style={{
               textAlign: 'left',
-              background: '#EFF6FF',
-              border: '1px solid #BFDBFE',
+              background: '#FFFBEB',
+              border: '1px solid #FDE68A',
               borderRadius: '10px',
               padding: '0.7rem 1rem',
-              color: '#2563EB',
+              color: '#D97706',
               fontWeight: 700,
               display: 'flex',
               alignItems: 'center',
@@ -173,7 +173,7 @@ export default function Navbar({ onOpenModal, onOpenJobsModal }) {
             }}
           >
             <span>🔥 Latest Vacancies & Openings</span>
-            <span style={{ fontSize: '0.7rem', backgroundColor: '#2563EB', color: '#FFF', padding: '0.1rem 0.4rem', borderRadius: '4px' }}>VIEW</span>
+            <span style={{ fontSize: '0.7rem', backgroundColor: '#F39A1A', color: '#FFF', padding: '0.1rem 0.4rem', borderRadius: '4px' }}>VIEW</span>
           </button>
 
           <a href="#pain-points" onClick={() => setMobileMenuOpen(false)} className="mobile-link">Challenges</a>

@@ -97,7 +97,7 @@ export default function ConsultationModal({ isOpen, onClose, initialTopic = "" }
             <div style={{ marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.8rem' }}>
               <img 
                 src="/assets/logo.png" 
-                alt="Global Career Consultancy Logo" 
+                alt="Global Careers Consultancy Logo" 
                 style={{ height: '48px', width: 'auto', objectFit: 'contain' }} 
               />
             </div>

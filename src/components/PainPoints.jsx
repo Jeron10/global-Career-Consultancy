@@ -20,7 +20,7 @@ export default function PainPoints({ onOpenModal }) {
             <span>Recognize Your Barrier</span>
           </div>
           <h2 style={{ fontSize: 'clamp(2rem, 4vw, 2.8rem)', fontWeight: 800, color: '#0B1B3D', marginBottom: '1rem' }}>
-            Applying Everywhere. <span style={{ color: '#2563EB' }}>Still No Job?</span>
+            Applying Everywhere. <span style={{ color: '#F39A1A' }}>Still No Job?</span>
           </h2>
           <p style={{ fontSize: '1.05rem', color: '#475569' }}>
             If you've been putting in maximum effort without landing the right offer, the problem isn't your capability — it's your current strategy.

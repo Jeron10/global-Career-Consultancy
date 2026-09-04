@@ -13,7 +13,7 @@ export default function Testimonials({ onOpenModal }) {
             <span>Verified Track Record</span>
           </div>
           <h2 style={{ fontSize: 'clamp(2rem, 4vw, 2.8rem)', fontWeight: 800, color: '#0B1B3D', marginBottom: '1rem' }}>
-            Real Client <span style={{ color: '#2563EB' }}>Transformations</span>
+            Real Client <span style={{ color: '#F39A1A' }}>Transformations</span>
           </h2>
           <p style={{ fontSize: '1.05rem', color: '#475569' }}>
             See how professionals shifted from unrewarding job searches to securing roles that match their true potential.

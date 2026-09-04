@@ -44,7 +44,7 @@ export default function WeeklyJobsModal({
   if (!isOpen) return null;
 
   const handleWhatsAppApply = (jobTitle) => {
-    const text = encodeURIComponent(`Hello Global Career Consultancy, I am interested in applying for the vacancy: "${jobTitle}". Please guide me on next steps.`);
+    const text = encodeURIComponent(`Hello Global Careers Consultancy, I am interested in applying for the vacancy: "${jobTitle}". Please guide me on next steps.`);
     const url = `https://wa.me/917899844598?text=${text}`;
     window.open(url, '_blank');
   };
@@ -121,7 +121,7 @@ export default function WeeklyJobsModal({
             />
             <div>
               <span style={{
-                backgroundColor: '#2563EB',
+                backgroundColor: '#F39A1A',
                 color: '#FFFFFF',
                 fontSize: '0.7rem',
                 fontWeight: 800,
@@ -143,7 +143,7 @@ export default function WeeklyJobsModal({
           </h2>
           
           <p style={{ fontSize: '0.88rem', color: '#CBD5E1', marginTop: '0.4rem', marginBottom: 0 }}>
-            List updated regularly by Global Career Consultancy. Connect with our experts to apply directly or get interview coaching.
+            List updated regularly by Global Careers Consultancy. Connect with our experts to apply directly or get interview coaching.
           </p>
         </div>
 
@@ -448,7 +448,7 @@ export default function WeeklyJobsModal({
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.82rem', color: '#64748B' }}>
             <ShieldCheck size={16} color="#2563EB" />
-            <span>Resumes submitted are screened directly by Global Career Consultancy team.</span>
+            <span>Resumes submitted are screened directly by Global Careers Consultancy team.</span>
           </div>
 
           <button

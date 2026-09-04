@@ -1,11 +1,11 @@
 export const brandDetails = {
-  name: "GLOBAL CAREER CONSULTANCY",
+  name: "GLOBAL CAREERS CONSULTANCY",
   tagline: "Bringing Talent to Global Opportunities",
   subtext: "Not getting the opportunities you deserve? Our career experts help you identify what's holding you back and build a practical path toward your next job.",
-  contactEmail: "guidance@globalcareerconsultancy.com",
+  contactEmail: "guidance@globalcareersconsultancy.com",
   phone: "+91 78998 44598",
   whatsapp: "+91 78998 44598",
-  whatsappLink: "https://wa.me/917899844598?text=Hello%20Global%20Career%20Consultancy,%20I%20would%20like%20to%20get%20career%20guidance.",
+  whatsappLink: "https://wa.me/917899844598?text=Hello%20Global%20Careers%20Consultancy,%20I%20would%20like%20to%20get%20career%20guidance.",
   address: "HSR Sector 1, Bangalore - 560102"
 };
 

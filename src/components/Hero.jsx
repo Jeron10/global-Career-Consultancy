@@ -48,7 +48,7 @@ export default function Hero({ onOpenModal, onOpenJobsModal }) {
             }}>
               Your Next Job Starts <br />
               With the Right <br />
-              <span style={{ color: '#2563EB' }}>Strategy.</span>
+              <span style={{ color: '#F39A1A' }}>Strategy.</span>
             </h1>
 
             {/* Subtitle */}
@@ -70,7 +70,7 @@ export default function Hero({ onOpenModal, onOpenJobsModal }) {
               <button 
                 className="btn btn-navy" 
                 onClick={onOpenJobsModal}
-                style={{ padding: '0.9rem 1.8rem', fontSize: '0.95rem', backgroundColor: '#2563EB' }}
+                style={{ padding: '0.9rem 1.8rem', fontSize: '0.95rem', backgroundColor: '#F39A1A', color: '#FFFFFF' }}
               >
                 <span>Browse Latest Vacancies</span>
                 <ArrowRight size={18} />

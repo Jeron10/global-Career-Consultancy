@@ -15,7 +15,7 @@ export default function CareerJourney({ onOpenModal }) {
             <span>Structured Roadmap</span>
           </div>
           <h2 style={{ fontSize: 'clamp(2rem, 4vw, 2.8rem)', fontWeight: 800, color: '#0B1B3D', marginBottom: '1rem' }}>
-            Your Career <span style={{ color: '#2563EB' }}>Guidance Process</span>
+            Your Career <span style={{ color: '#F39A1A' }}>Guidance Process</span>
           </h2>
           <p style={{ fontSize: '1.05rem', color: '#475569' }}>
             A clear 6-step framework designed to take you from application frustration to active job offers.
@@ -50,7 +50,7 @@ export default function CareerJourney({ onOpenModal }) {
                 <div style={{
                   fontSize: '0.8rem',
                   fontWeight: 800,
-                  color: isSelected ? '#60A5FA' : '#64748B',
+                  color: isSelected ? '#F39A1A' : '#64748B',
                   marginBottom: '0.3rem',
                   letterSpacing: '0.08em'
                 }}>

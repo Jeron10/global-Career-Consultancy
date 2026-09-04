@@ -14,7 +14,8 @@
   --primary-hover: #1D4ED8;
   --primary-light: #EFF6FF;
   
-  --accent-gold: #FFB800;
+  --accent-gold: #F39A1A;
+  --brand-gold: #F39A1A;
   
   --text-main: #0F172A;
   --text-muted: #475569;
@@ -70,8 +71,8 @@ h1, h2, h3, h4, h5, h6 {
   word-wrap: break-word;
 }
 
-.highlight-blue {
-  color: var(--primary-blue);
+.highlight-blue, .highlight-gold {
+  color: var(--brand-gold, #F39A1A);
 }
 
 /* Base Layout Containers */

@@ -14,7 +14,7 @@ export default function StrategyComparison({ onOpenModal }) {
           </div>
           <h2 style={{ fontSize: 'clamp(2rem, 4vw, 2.8rem)', fontWeight: 800, color: '#0B1B3D', marginBottom: '1rem' }}>
             You Don't Need More Job Applications. <br />
-            <span style={{ color: '#2563EB' }}>You Need a Better Strategy.</span>
+            <span style={{ color: '#F39A1A' }}>You Need a Better Strategy.</span>
           </h2>
           <p style={{ fontSize: '1.05rem', color: '#475569' }}>
             Stop burning time sending hundreds of standard resumes. Compare the traditional trial-and-error approach with our structured consulting framework.
