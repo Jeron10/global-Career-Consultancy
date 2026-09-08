@@ -1,9 +1,9 @@
 import React, { useState, useMemo } from 'react';
 import { 
   X, Search, Briefcase, MapPin, Clock, DollarSign, Users, Sparkles, 
-  ExternalLink, MessageSquare, ShieldCheck, Filter, AlertCircle, Settings 
+  ExternalLink, MessageSquare, ShieldCheck, Filter, AlertCircle, Settings, Share2 
 } from 'lucide-react';
-import { jobCategories } from '../data/jobsData';
+import { jobCategories, getJobImage } from '../data/jobsData';
 import { brandDetails } from '../data/consultancyData';
 
 export default function WeeklyJobsModal({ 
@@ -12,11 +12,18 @@ export default function WeeklyJobsModal({
   jobs = [], 
   weekInfo = {}, 
   onOpenModal,
-  onOpenAdmin 
+  onOpenAdmin,
+  initialSearch = ''
 }) {
-  const [searchTerm, setSearchTerm] = useState('');
+  const [searchTerm, setSearchTerm] = useState(initialSearch);
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [selectedExp, setSelectedExp] = useState('All');
+
+  React.useEffect(() => {
+    if (isOpen) {
+      setSearchTerm(initialSearch || '');
+    }
+  }, [isOpen, initialSearch]);
 
   const filteredJobs = useMemo(() => {
     return jobs.filter(job => {
@@ -43,9 +50,10 @@ export default function WeeklyJobsModal({
 
   if (!isOpen) return null;
 
-  const handleWhatsAppApply = (jobTitle) => {
+  const handleWhatsAppApply = (jobTitle, whatsappPhone) => {
+    const phone = whatsappPhone || "917899844598";
     const text = encodeURIComponent(`Hello Global Careers Consultancy, I am interested in applying for the vacancy: "${jobTitle}". Please guide me on next steps.`);
-    const url = `https://wa.me/917899844598?text=${text}`;
+    const url = `https://wa.me/${phone}?text=${text}`;
     window.open(url, '_blank');
   };
 
@@ -156,78 +164,183 @@ export default function WeeklyJobsModal({
           flexDirection: 'column',
           gap: '1rem'
         }}>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'center', justifyContent: 'space-between' }}>
-            {/* Search Input */}
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.8rem', alignItems: 'center', justifyContent: 'space-between' }}>
+            {/* Search Input & Search Button Group */}
             <div style={{
-              position: 'relative',
-              flex: '1 1 280px',
-              minWidth: '240px'
+              display: 'flex',
+              alignItems: 'center',
+              gap: '0.5rem',
+              flex: '1 1 340px',
+              minWidth: '260px'
             }}>
-              <Search size={18} style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', color: '#64748B' }} />
-              <input 
-                type="text" 
-                placeholder="Search job title, skills, location..."
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                style={{
-                  width: '100%',
-                  padding: '0.65rem 1rem 0.65rem 2.6rem',
-                  borderRadius: '12px',
-                  border: '1px solid #CBD5E1',
-                  fontSize: '0.9rem',
-                  backgroundColor: '#FFFFFF',
-                  outline: 'none'
-                }}
-              />
-            </div>
+              <div style={{
+                position: 'relative',
+                flex: 1
+              }}>
+                <Search size={18} style={{ position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)', color: '#64748B' }} />
+                <input 
+                  type="text" 
+                  placeholder="Search job title, skills, location..."
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') {
+                      e.preventDefault();
+                    }
+                  }}
+                  style={{
+                    width: '100%',
+                    padding: '0.65rem 2.2rem 0.65rem 2.6rem',
+                    borderRadius: '12px',
+                    border: '1px solid #CBD5E1',
+                    fontSize: '0.9rem',
+                    backgroundColor: '#FFFFFF',
+                    outline: 'none',
+                    boxShadow: 'inset 0 1px 2px rgba(0,0,0,0.03)'
+                  }}
+                />
+                {searchTerm && (
+                  <button
+                    onClick={() => setSearchTerm('')}
+                    style={{
+                      position: 'absolute',
+                      right: '10px',
+                      top: '50%',
+                      transform: 'translateY(-50%)',
+                      background: 'none',
+                      border: 'none',
+                      color: '#94A3B8',
+                      cursor: 'pointer',
+                      fontSize: '0.8rem',
+                      fontWeight: 700,
+                      padding: '2px 6px',
+                      borderRadius: '50%'
+                    }}
+                    title="Clear search"
+                  >
+                    ✕
+                  </button>
+                )}
+              </div>
 
-            {/* Experience Filter */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-              <Filter size={15} color="#64748B" />
-              <span style={{ fontSize: '0.82rem', fontWeight: 600, color: '#475569' }}>Experience:</span>
-              <select
-                value={selectedExp}
-                onChange={(e) => setSelectedExp(e.target.value)}
+              {/* Explicit Search Button */}
+              <button
+                onClick={() => {
+                  // Search triggers reactive filtering via state
+                }}
                 style={{
-                  padding: '0.55rem 0.8rem',
-                  borderRadius: '10px',
-                  border: '1px solid #CBD5E1',
-                  fontSize: '0.85rem',
-                  backgroundColor: '#FFFFFF',
-                  color: '#0F172A',
-                  cursor: 'pointer'
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.4rem',
+                  backgroundColor: '#0B1B3D',
+                  color: '#FFFFFF',
+                  border: 'none',
+                  padding: '0.65rem 1.2rem',
+                  borderRadius: '12px',
+                  fontSize: '0.88rem',
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                  boxShadow: '0 2px 8px rgba(11, 27, 61, 0.2)',
+                  transition: 'all 0.2s ease',
+                  whiteSpace: 'nowrap'
                 }}
               >
-                <option value="All">All Levels</option>
-                <option value="Freshers">Freshers / Entry</option>
-                <option value="1-3 Yrs">1 - 3 Years</option>
-                <option value="3-5+ Yrs">3 - 5+ Years</option>
-              </select>
+                <Search size={15} />
+                <span>Search</span>
+              </button>
+            </div>
+
+            {/* Experience Filter & Reset */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                <Filter size={15} color="#64748B" />
+                <span style={{ fontSize: '0.82rem', fontWeight: 600, color: '#475569' }}>Experience:</span>
+                <select
+                  value={selectedExp}
+                  onChange={(e) => setSelectedExp(e.target.value)}
+                  style={{
+                    padding: '0.6rem 0.86rem',
+                    borderRadius: '10px',
+                    border: '1px solid #CBD5E1',
+                    fontSize: '0.85rem',
+                    backgroundColor: '#FFFFFF',
+                    color: '#0F172A',
+                    cursor: 'pointer',
+                    outline: 'none'
+                  }}
+                >
+                  <option value="All">All Levels</option>
+                  <option value="Freshers">Freshers / Entry</option>
+                  <option value="1-3 Yrs">1 - 3 Years</option>
+                  <option value="3-5+ Yrs">3 - 5+ Years</option>
+                </select>
+              </div>
+
+              {(searchTerm || selectedCategory !== 'All' || selectedExp !== 'All') && (
+                <button
+                  onClick={() => {
+                    setSearchTerm('');
+                    setSelectedCategory('All');
+                    setSelectedExp('All');
+                  }}
+                  style={{
+                    fontSize: '0.8rem',
+                    fontWeight: 700,
+                    color: '#DC2626',
+                    backgroundColor: '#FEF2F2',
+                    border: '1px solid #FCA5A5',
+                    padding: '0.55rem 0.85rem',
+                    borderRadius: '10px',
+                    cursor: 'pointer',
+                    whiteSpace: 'nowrap'
+                  }}
+                >
+                  Clear Filters
+                </button>
+              )}
             </div>
           </div>
 
           {/* Category Chips */}
-          <div style={{ display: 'flex', gap: '0.5rem', overflowX: 'auto', paddingBottom: '0.2rem' }}>
-            {jobCategories.map(cat => (
-              <button
-                key={cat}
-                onClick={() => setSelectedCategory(cat)}
-                style={{
-                  padding: '0.4rem 0.9rem',
-                  borderRadius: '9999px',
-                  fontSize: '0.82rem',
-                  fontWeight: selectedCategory === cat ? 700 : 500,
-                  backgroundColor: selectedCategory === cat ? '#0B1B3D' : '#FFFFFF',
-                  color: selectedCategory === cat ? '#FFFFFF' : '#475569',
-                  border: selectedCategory === cat ? '1px solid #0B1B3D' : '1px solid #E2E8F0',
-                  cursor: 'pointer',
-                  whiteSpace: 'nowrap',
-                  transition: 'all 0.2s ease'
-                }}
-              >
-                {cat}
-              </button>
-            ))}
+          <div style={{ display: 'flex', gap: '0.5rem', overflowX: 'auto', paddingBottom: '0.3rem', scrollbarWidth: 'thin' }}>
+            {jobCategories.map(cat => {
+              const count = cat === 'All' ? jobs.length : jobs.filter(j => j.category === cat).length;
+              const isActive = selectedCategory === cat;
+              return (
+                <button
+                  key={cat}
+                  onClick={() => setSelectedCategory(cat)}
+                  style={{
+                    padding: '0.45rem 1rem',
+                    borderRadius: '9999px',
+                    fontSize: '0.82rem',
+                    fontWeight: isActive ? 700 : 500,
+                    backgroundColor: isActive ? '#0B1B3D' : '#FFFFFF',
+                    color: isActive ? '#FFFFFF' : '#475569',
+                    border: isActive ? '1px solid #0B1B3D' : '1px solid #CBD5E1',
+                    cursor: 'pointer',
+                    whiteSpace: 'nowrap',
+                    transition: 'all 0.2s ease',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '0.4rem',
+                    boxShadow: isActive ? '0 4px 10px rgba(11, 27, 61, 0.15)' : 'none'
+                  }}
+                >
+                  <span>{cat}</span>
+                  <span style={{
+                    fontSize: '0.72rem',
+                    padding: '0.1rem 0.4rem',
+                    borderRadius: '9999px',
+                    backgroundColor: isActive ? 'rgba(255, 255, 255, 0.25)' : '#F1F5F9',
+                    color: isActive ? '#FFFFFF' : '#64748B',
+                    fontWeight: 700
+                  }}>
+                    {count}
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </div>
 
@@ -239,28 +352,66 @@ export default function WeeklyJobsModal({
           backgroundColor: '#FAFAFC'
         }}>
           
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.2rem' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.2rem', flexWrap: 'wrap', gap: '0.6rem' }}>
             <div style={{ fontSize: '0.88rem', fontWeight: 700, color: '#475569' }}>
               Showing <span style={{ color: '#2563EB' }}>{filteredJobs.length}</span> Vacancies Available
             </div>
             
-            <button
-              onClick={() => onOpenAdmin()}
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '0.4rem',
-                background: 'none',
-                border: 'none',
-                color: '#2563EB',
-                fontSize: '0.82rem',
-                fontWeight: 700,
-                cursor: 'pointer'
-              }}
-            >
-              <Settings size={15} />
-              <span>Admin Job Manager</span>
-            </button>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+              <button
+                onClick={async () => {
+                  const shareData = {
+                    title: 'Global Careers Consultancy - Vacancies',
+                    text: 'Explore the latest active job vacancies curated by Global Careers Consultancy!',
+                    url: window.location.href,
+                  };
+                  if (navigator.share) {
+                    try { await navigator.share(shareData); } catch (e) {}
+                  } else {
+                    try {
+                      await navigator.clipboard.writeText(window.location.href);
+                      alert('Website link copied! Share it to send the logo preview.');
+                    } catch (e) {
+                      window.prompt('Copy website link:', window.location.href);
+                    }
+                  }
+                }}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.4rem',
+                  backgroundColor: '#F1F5F9',
+                  border: '1px solid #CBD5E1',
+                  borderRadius: '8px',
+                  padding: '0.35rem 0.75rem',
+                  color: '#0B1B3D',
+                  fontSize: '0.82rem',
+                  fontWeight: 700,
+                  cursor: 'pointer'
+                }}
+              >
+                <Share2 size={14} color="#0B1B3D" />
+                <span>Share Openings</span>
+              </button>
+
+              <button
+                onClick={() => onOpenAdmin()}
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.4rem',
+                  background: 'none',
+                  border: 'none',
+                  color: '#2563EB',
+                  fontSize: '0.82rem',
+                  fontWeight: 700,
+                  cursor: 'pointer'
+                }}
+              >
+                <Settings size={15} />
+                <span>Admin Job Manager</span>
+              </button>
+            </div>
           </div>
 
           {filteredJobs.length === 0 ? (
@@ -304,34 +455,54 @@ export default function WeeklyJobsModal({
                   }}
                   className="job-card-hover"
                 >
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '0.8rem', marginBottom: '0.8rem' }}>
-                    <div>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
-                        <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#0B1B3D', margin: 0 }}>
-                          {job.title}
-                        </h3>
-                        {job.urgent && (
-                          <span style={{
-                            backgroundColor: '#FEF2F2',
-                            color: '#DC2626',
-                            fontSize: '0.7rem',
-                            fontWeight: 700,
-                            padding: '0.15rem 0.5rem',
-                            borderRadius: '9999px',
-                            border: '1px solid #FCA5A5'
-                          }}>
-                            🔥 Urgent Hiring
-                          </span>
-                        )}
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '1rem', marginBottom: '1rem' }}>
+                    <div style={{ display: 'flex', gap: '1.2rem', alignItems: 'center', flex: '1 1 300px' }}>
+                      {/* Job Thumbnail Image */}
+                      <div style={{
+                        width: '110px',
+                        height: '80px',
+                        borderRadius: '12px',
+                        overflow: 'hidden',
+                        flexShrink: 0,
+                        border: '1px solid #E2E8F0',
+                        boxShadow: '0 4px 10px rgba(0,0,0,0.06)',
+                        backgroundColor: '#F8FAFC'
+                      }}>
+                        <img 
+                          src={getJobImage(job)} 
+                          alt={job.title}
+                          style={{ width: '100%', height: '100%', objectFit: 'cover' }}
+                        />
                       </div>
-                      <span style={{ fontSize: '0.82rem', fontWeight: 600, color: '#2563EB', marginTop: '0.2rem', display: 'inline-block' }}>
-                        {job.category}
-                      </span>
+
+                      <div>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap' }}>
+                          <h3 style={{ fontSize: '1.15rem', fontWeight: 800, color: '#0B1B3D', margin: 0 }}>
+                            {job.title}
+                          </h3>
+                          {job.urgent && (
+                            <span style={{
+                              backgroundColor: '#FEF2F2',
+                              color: '#DC2626',
+                              fontSize: '0.7rem',
+                              fontWeight: 700,
+                              padding: '0.15rem 0.5rem',
+                              borderRadius: '9999px',
+                              border: '1px solid #FCA5A5'
+                            }}>
+                              🔥 Urgent Hiring
+                            </span>
+                          )}
+                        </div>
+                        <span style={{ fontSize: '0.82rem', fontWeight: 600, color: '#2563EB', marginTop: '0.2rem', display: 'inline-block' }}>
+                          {job.category}
+                        </span>
+                      </div>
                     </div>
 
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
                       <button
-                        onClick={() => handleWhatsAppApply(job.title)}
+                        onClick={() => handleWhatsAppApply(job.title, job.whatsappPhone)}
                         style={{
                           display: 'inline-flex',
                           alignItems: 'center',
@@ -395,8 +566,8 @@ export default function WeeklyJobsModal({
                       <span><strong>Exp:</strong> {job.experience}</span>
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                      <DollarSign size={15} color="#64748B" />
-                      <span><strong>Package:</strong> {job.salary}</span>
+                      <DollarSign size={15} color="#059669" />
+                      <span><strong>Package:</strong> <strong style={{ color: '#059669' }}>{job.salary}</strong></span>
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                       <Users size={15} color="#64748B" />
@@ -404,8 +575,31 @@ export default function WeeklyJobsModal({
                     </div>
                   </div>
 
+                  {/* Perks & Benefits Pills */}
+                  {job.perks && job.perks.length > 0 && (
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem', marginBottom: '0.8rem' }}>
+                      {job.perks.map((perk, pIdx) => (
+                        <span key={pIdx} style={{
+                          backgroundColor: '#FFFBEB',
+                          color: '#D97706',
+                          border: '1px solid #FDE68A',
+                          fontSize: '0.75rem',
+                          fontWeight: 700,
+                          padding: '0.15rem 0.6rem',
+                          borderRadius: '9999px',
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '0.2rem'
+                        }}>
+                          <Sparkles size={11} />
+                          {perk}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+
                   {/* Description */}
-                  <p style={{ fontSize: '0.88rem', color: '#475569', lineHeight: 1.5, marginBottom: '0.8rem' }}>
+                  <p style={{ fontSize: '0.88rem', color: '#475569', lineHeight: 1.55, marginBottom: '0.8rem' }}>
                     {job.description}
                   </p>
 

@@ -3,7 +3,7 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import MetricsBar from './components/MetricsBar';
 import Services from './components/Services';
-import PainPoints from './components/PainPoints';
+import HomeVacancies from './components/HomeVacancies';
 import CareerJourney from './components/CareerJourney';
 import StrategyComparison from './components/StrategyComparison';
 import WhoWeHelp from './components/WhoWeHelp';
@@ -22,6 +22,7 @@ export default function App() {
   // Weekly Jobs state
   const [jobsModalOpen, setJobsModalOpen] = useState(false);
   const [adminModalOpen, setAdminModalOpen] = useState(false);
+  const [jobsSearchTerm, setJobsSearchTerm] = useState('');
   const [jobs, setJobs] = useState([]);
   const [weekInfo, setWeekInfo] = useState({});
 
@@ -29,6 +30,11 @@ export default function App() {
     setJobs(getSavedJobs());
     setWeekInfo(getSavedWeekInfo());
   }, []);
+
+  const handleOpenJobsModal = (searchTerm = '') => {
+    setJobsSearchTerm(typeof searchTerm === 'string' ? searchTerm : '');
+    setJobsModalOpen(true);
+  };
 
   const handleOpenModal = (topic = '') => {
     setModalTopic(topic);
@@ -61,21 +67,26 @@ export default function App() {
       {/* Navigation Header */}
       <Navbar 
         onOpenModal={handleOpenModal} 
-        onOpenJobsModal={() => setJobsModalOpen(true)} 
+        onOpenJobsModal={() => handleOpenJobsModal()} 
       />
 
       {/* Main Content Layout */}
       <main style={{ flex: 1 }}>
         <Hero 
           onOpenModal={handleOpenModal} 
-          onOpenJobsModal={() => setJobsModalOpen(true)}
+          onOpenJobsModal={() => handleOpenJobsModal()}
         />
         <MetricsBar />
         <Services 
           onOpenModal={handleOpenModal} 
-          onOpenJobsModal={() => setJobsModalOpen(true)}
+          onOpenJobsModal={() => handleOpenJobsModal()}
         />
-        <PainPoints onOpenModal={handleOpenModal} />
+        <HomeVacancies 
+          jobs={jobs}
+          weekInfo={weekInfo}
+          onOpenModal={handleOpenModal} 
+          onOpenJobsModal={handleOpenJobsModal}
+        />
         <CareerJourney onOpenModal={handleOpenModal} />
         <StrategyComparison onOpenModal={handleOpenModal} />
         <WhoWeHelp onOpenModal={handleOpenModal} />
@@ -101,6 +112,7 @@ export default function App() {
         onClose={() => setJobsModalOpen(false)}
         jobs={jobs}
         weekInfo={weekInfo}
+        initialSearch={jobsSearchTerm}
         onOpenModal={handleOpenModal}
         onOpenAdmin={() => setAdminModalOpen(true)}
       />

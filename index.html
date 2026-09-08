@@ -4,8 +4,51 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/assets/logo.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Primary Meta Tags -->
     <title>Global Careers Consultancy | Bringing Talent to Global Opportunities</title>
+    <meta name="title" content="Global Careers Consultancy | Bringing Talent to Global Opportunities" />
     <meta name="description" content="Personalized career guidance, resume optimization, interview preparation, and job-search strategy located in HSR Sector 1, Bangalore." />
+
+    <!-- Open Graph / WhatsApp / Facebook / LinkedIn Preview Tags -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Global Careers Consultancy" />
+    <meta property="og:title" content="Global Careers Consultancy | Bringing Talent to Global Opportunities" />
+    <meta property="og:description" content="Personalized career guidance, resume optimization, interview preparation, and job-search strategy in HSR Layout, Sector 1, Bangalore." />
+    <meta property="og:image" content="https://globalcareersconsultancy.com/assets/og-cover.jpg" />
+    <meta property="og:image:secure_url" content="https://globalcareersconsultancy.com/assets/og-cover.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Global Careers Consultancy Cover Photo" />
+
+    <!-- WhatsApp & Legacy Image Fallback -->
+    <link rel="image_src" href="https://globalcareersconsultancy.com/assets/og-cover.jpg" />
+
+    <!-- Twitter Preview Tags -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Global Careers Consultancy | Bringing Talent to Global Opportunities" />
+    <meta name="twitter:description" content="Personalized career guidance, resume optimization, interview preparation, and job-search strategy located in HSR Sector 1, Bangalore." />
+    <meta name="twitter:image" content="https://globalcareersconsultancy.com/assets/og-cover.jpg" />
+    <meta name="twitter:image:alt" content="Global Careers Consultancy Cover Photo" />
+
+    <!-- Dynamic Domain Script for OG URL updates -->
+    <script>
+      (function() {
+        if (typeof window !== 'undefined' && window.location.origin) {
+          const origin = window.location.origin;
+          const ogImage = origin + '/assets/og-cover.jpg';
+          const updateMeta = (selector, attr, val) => {
+            const el = document.querySelector(selector);
+            if (el) el.setAttribute(attr, val);
+          };
+          updateMeta('meta[property="og:image"]', 'content', ogImage);
+          updateMeta('meta[property="og:image:secure_url"]', 'content', ogImage);
+          updateMeta('meta[name="twitter:image"]', 'content', ogImage);
+          updateMeta('link[rel="image_src"]', 'href', ogImage);
+          updateMeta('meta[property="og:url"]', 'content', origin + '/');
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Phone, MessageSquare } from 'lucide-react';
+import { Menu, X, Phone, MessageSquare, Share2 } from 'lucide-react';
 import { brandDetails } from '../data/consultancyData';
 
 export default function Navbar({ onOpenModal, onOpenJobsModal }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -13,6 +14,31 @@ export default function Navbar({ onOpenModal, onOpenJobsModal }) {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  const handleShare = async () => {
+    const shareData = {
+      title: 'Global Careers Consultancy',
+      text: 'Check out Global Careers Consultancy for personalized career guidance, resume optimization, and job search strategies!',
+      url: window.location.href,
+    };
+
+    if (navigator.share) {
+      try {
+        await navigator.share(shareData);
+      } catch (err) {
+        // User cancelled or share failed silently
+      }
+    } else {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2500);
+      } catch (err) {
+        // Fallback prompt
+        window.prompt('Copy website link:', window.location.href);
+      }
+    }
+  };
 
   return (
     <header 
@@ -109,6 +135,29 @@ export default function Navbar({ onOpenModal, onOpenJobsModal }) {
 
         {/* Right Action Buttons */}
         <div style={{ display: 'none', alignItems: 'center', gap: '0.8rem' }} className="desktop-cta">
+          {/* Share Site Button */}
+          <button 
+            onClick={handleShare}
+            style={{
+              padding: '0.6rem 1rem',
+              fontSize: '0.88rem',
+              fontWeight: 700,
+              color: '#0B1B3D',
+              backgroundColor: '#F1F5F9',
+              border: '1px solid #CBD5E1',
+              borderRadius: '12px',
+              cursor: 'pointer',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '0.45rem',
+              transition: 'all 0.2s ease'
+            }}
+            title="Share website with logo preview"
+          >
+            <Share2 size={15} color="#0B1B3D" />
+            <span>{copied ? 'Link Copied!' : 'Share'}</span>
+          </button>
+
           {/* Expert Call CTA */}
           <button 
             className="btn btn-navy" 
@@ -182,6 +231,27 @@ export default function Navbar({ onOpenModal, onOpenJobsModal }) {
           <a href="#strategy" onClick={() => setMobileMenuOpen(false)} className="mobile-link">Our Strategy</a>
           <a href="#who-we-help" onClick={() => setMobileMenuOpen(false)} className="mobile-link">Who We Help</a>
           <a href="#results" onClick={() => setMobileMenuOpen(false)} className="mobile-link">Results</a>
+
+          <button
+            onClick={() => { setMobileMenuOpen(false); handleShare(); }}
+            style={{
+              padding: '0.75rem 1rem',
+              borderRadius: '12px',
+              border: '1px solid #CBD5E1',
+              backgroundColor: '#F8FAFC',
+              color: '#0B1B3D',
+              fontWeight: 700,
+              fontSize: '0.9rem',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              gap: '0.5rem',
+              cursor: 'pointer'
+            }}
+          >
+            <Share2 size={16} />
+            <span>{copied ? 'Link Copied to Clipboard!' : 'Share Website'}</span>
+          </button>
 
           <button 
             className="btn btn-navy" 
